@@ -1,0 +1,38 @@
+name: Update Safety Feed Daily
+
+on:
+  schedule:
+    # 매일 한국시간 오전 8시 (UTC 23:00) 자동 실행
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch latest safety feed (MOEL & KOSHA)
+        run: python3 scripts/fetch_safety_feed.py
+
+      - name: Commit and push updated feed.json
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.json
+          if git diff --staged --quiet; then
+            echo "No changes in feed.json"
+          else
+            git commit -m "chore: update daily safety feed ($(date +'%Y-%m-%d'))"
+            git push
+          fi

@@ -160,9 +160,17 @@
             <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
             <span id="syncStatusText" class="font-medium">최신 안전정보 확인 중...</span>
           </div>
-          <button id="refreshFeedBtn" onclick="fetchLiveFeed(true)" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition flex items-center gap-1">
-            <span>🔄</span><span>최신정보 새로고침</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition flex items-center gap-1">
+              <span>🚨</span><span>KOSHA 사망사고속보</span>
+            </a>
+            <a href="https://www.moel.go.kr/news/enews/report/enewsList.do" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition flex items-center gap-1">
+              <span>📰</span><span>고용부 보도자료</span>
+            </a>
+            <button id="refreshFeedBtn" onclick="fetchLiveFeed(true)" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition flex items-center gap-1">
+              <span>🔄</span><span>최신정보 새로고침</span>
+            </button>
+          </div>
         </div>
         <div class="flex flex-col md:flex-row gap-3">
           <div class="relative flex-1">
@@ -180,6 +188,8 @@
 
         <div class="flex flex-wrap items-center gap-2" id="categoryFilterGroup">
           <button data-cat="전체" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white">전체</button>
+          <button data-cat="사망사고속보" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">🚨 사망사고속보</button>
+          <button data-cat="보도자료" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100">📰 보도자료</button>
           <button data-cat="법령·제도" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">법령·제도</button>
           <button data-cat="사고예방속보" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">사고예방속보</button>
           <button data-cat="계절안전" class="cat-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">계절안전</button>
@@ -361,6 +371,70 @@
   <script>
     const FEED_JSON_URL = "__FEED_JSON_URL__";
     const DEFAULT_FEED_DATA = [
+      {
+        id: "kosha-fatal-01",
+        title: "[사망사고속보] 제조업 사업장 조관기계 정비작업 중 상부 프레임 하강 끼임 (사망 1명)",
+        category: "사망사고속보",
+        industry: "제조업",
+        date: "2026-12-28",
+        source: "안전보건공단(KOSHA) 사고사망속보",
+        urgent: true,
+        summary: "제조업 사업장에서 재해자가 설비 정비작업 중 상부 프레임이 자중에 의해 하강하면서 끼여 사망한 중대재해 사례입니다. 정비·점검 시 운전 정지 및 안전블록(지지대) 설치가 필수입니다.",
+        actions: [
+          "설비 정비·청소·보수 시 반드시 운전 정지 및 LOTO(잠금·표지판) 체결",
+          "상부 구조물 하강 위험 구간에 안전블록·고정핀 등 기계적 지지장치 설치",
+          "동종·유사 설비 보유 공정 당일 TBM 즉시 전파 및 방호조치 재점검"
+        ],
+        url: "https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2"
+      },
+      {
+        id: "kosha-fatal-02",
+        title: "[사망사고속보] 건설현장 지붕 보수작업 중 채광창 파손으로 인한 추락 (사망 1명)",
+        category: "사망사고속보",
+        industry: "건설업",
+        date: "2026-12-25",
+        source: "안전보건공단(KOSHA) 사고사망속보",
+        urgent: true,
+        summary: "공장·창고 지붕 보수작업 중 노후된 선라이트(채광창)를 밟아 파손되면서 바닥으로 추락해 사망한 사례입니다. 채광창 안전덮개 및 안전대 부착설비 설치가 필수입니다.",
+        actions: [
+          "지붕 작업 전 채광창 안전덮개 설치 및 폭 30cm 이상 견고한 작업발판 확보",
+          "지붕 하부 추락방호망 설치 및 안전대 구명줄 체결 철저",
+          "결빙·강풍 등 악천후 시 고소·지붕 작업 즉시 중지"
+        ],
+        url: "https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2"
+      },
+      {
+        id: "press-moel-01",
+        title: "[보도자료] 고용노동부, 2027년 중소사업장 안전보건관리체계 구축 지원사업 확대 발표",
+        category: "보도자료",
+        industry: "물류/공통",
+        date: "2026-12-29",
+        source: "고용노동부 보도자료(정책브리핑)",
+        urgent: false,
+        summary: "고용노동부는 50인 미만 중소사업장의 중대재해 예방 역량을 높이기 위해 2027년 안전보건관리체계 구축 컨설팅 및 스마트 안전장비 보조금 지원 규모를 전년 대비 대폭 확대한다고 밝혔습니다.",
+        actions: [
+          "고용노동부·안전보건공단 공식 보도자료 원문 및 신청 요건 확인",
+          "중소사업장 대상 위험성평가 컨설팅·클린사업장 지원 일정 검토",
+          "고객사 및 협력업체 대상 2027년 정부 지원사업 안내 공유"
+        ],
+        url: "https://www.moel.go.kr/news/enews/report/enewsList.do"
+      },
+      {
+        id: "press-kosha-01",
+        title: "[보도자료] 안전보건공단, 동절기 건설·제조현장 한파 및 질식·화재 예방 집중점검 추진",
+        category: "보도자료",
+        industry: "건설업",
+        date: "2026-12-27",
+        source: "안전보건공단 보도자료",
+        urgent: false,
+        summary: "안전보건공단(KOSHA)은 연말연시 한파 특보에 대비해 전국 주요 건설현장과 제조사업장을 대상으로 콘크리트 양생 밀폐공간 질식 예방 및 화기작업 화재 예방 집중 현장점검을 실시합니다.",
+        actions: [
+          "동절기 핵심 위험요인(CO 질식·용접 화재·결빙 추락) 자체 점검표 확인",
+          "안전보건공단 배포 동절기 안전보건 가이드라인 현장 게시",
+          "한파특보 발령 시 옥외작업 시간 조정 및 난방 쉼터 운영 점검"
+        ],
+        url: "https://www.kosha.or.kr/kosha/report/press.do"
+      },
       {
         id: "ks-01",
         title: "2027년 1월 1일 위험성평가 미실시 과태료 시행 최종 점검 가이드",
@@ -663,6 +737,8 @@
     function createFeedCard(item) {
       const isScrapped = scraps.includes(item.id);
       const catColor = {
+        "사망사고속보": "bg-red-100 text-red-800 border border-red-200",
+        "보도자료": "bg-blue-100 text-blue-800 border border-blue-200",
         "법령·제도": "bg-indigo-50 text-indigo-700",
         "사고예방속보": "bg-red-50 text-red-700",
         "계절안전": "bg-sky-50 text-sky-700",

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-고용노동부 · 안전보건공단(KOSHA) 산업안전 최신정보 자동 수집 스크립트
+고용노동부 · 안전보건공단(KOSHA) 산업안전 최신정보, 사망사고속보 & 보도자료 자동 수집 스크립트
 GitHub Actions에서 매일 자동 실행되어 루트 경로의 feed.json을 갱신합니다.
 """
 
@@ -19,11 +19,34 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT_PATH = os.path.join(ROOT_DIR, "feed.json")
 
+KOSHA_FATAL_BOARD_URL = "https://portal.kosha.or.kr/business-apply-search/etc-biz/acc-invest-act/cont2"
+KOSHA_PRESS_URL = "https://www.kosha.or.kr/kosha/report/press.do"
+MOEL_PRESS_URL = "https://www.moel.go.kr/news/enews/report/enewsList.do"
+KOSHA_HOME_URL = "https://kosha.or.kr/index"
+
 SOURCES = [
     {
-        "name": "고용노동부(정책브리핑)",
+        "name": "안전보건공단 사망사고속보",
+        "url": "https://news.google.com/rss/search?q="
+        + urllib.parse.quote('(안전보건공단 OR KOSHA) ("사망사고" OR "사고사망속보" OR "사고속보" OR "중대재해 사이렌")')
+        + "&hl=ko&gl=KR&ceid=KR:ko",
+        "filter_safety": False,
+        "force_category": "사망사고속보",
+        "force_urgent": True,
+    },
+    {
+        "name": "고용노동부 보도자료(정책브리핑)",
         "url": "https://www.korea.kr/rss/dept_moel.xml",
         "filter_safety": True,
+        "force_category": "보도자료",
+    },
+    {
+        "name": "안전보건공단 보도자료",
+        "url": "https://news.google.com/rss/search?q="
+        + urllib.parse.quote('(안전보건공단 OR KOSHA) "보도자료" (산업안전 OR 중대재해 OR 안전보건 OR 재해예방)')
+        + "&hl=ko&gl=KR&ceid=KR:ko",
+        "filter_safety": False,
+        "force_category": "보도자료",
     },
     {
         "name": "고용노동부 뉴스",
@@ -48,7 +71,7 @@ SAFETY_KEYWORDS = [
 ]
 
 URGENT_KEYWORDS = [
-    "경보", "긴급", "중대재해", "과태료", "사망", "질식", "폭발", "대형화재", "추락", "주의보",
+    "경보", "긴급", "중대재해", "과태료", "사망", "질식", "폭발", "대형화재", "추락", "주의보", "속보",
 ]
 
 
@@ -78,6 +101,10 @@ def parse_pub_date(raw_date: str) -> str:
 
 def classify_category(title: str, summary: str) -> str:
     text = f"{title} {summary}"
+    if any(k in text for k in ["사망사고", "사고사망", "사망 1명", "사망 2명", "숨져", "중대재해 사이렌"]):
+        return "사망사고속보"
+    if any(k in text for k in ["보도자료", "설명자료", "정책브리핑", "발표", "추진계획", "지원사업"]):
+        return "보도자료"
     if any(k in text for k in ["동절기", "한파", "한랭", "폭염", "온열", "장마", "태풍", "호우", "결빙", "갈탄", "열풍기"]):
         return "계절안전"
     if any(k in text for k in ["지게차", "크레인", "프레스", "컨베이어", "로봇", "기계", "설비", "LOTO", "끼임", "감전"]):
@@ -98,6 +125,16 @@ def classify_industry(title: str, summary: str) -> str:
 
 def build_actions(category: str) -> list:
     mapping = {
+        "사망사고속보": [
+            "동종·유사 사망사고 사례를 당일 TBM에서 전 근로자에게 즉시 전파",
+            "현장 내 동일 공정·설비의 추락·끼임·질식·화재 방호조치 긴급 재점검",
+            "고위험 작업 전 작업허가서 확인 및 관리감독자 상주 관리 철저",
+        ],
+        "보도자료": [
+            "고용노동부·안전보건공단 공식 보도자료 원문 및 첨부 지침 확인",
+            "사업장 적용 대상 여부(규모·업종·시행일) 및 지원사업 신청 일정 검토",
+            "안전보건관리책임자·관리감독자 회의 시 주요 정책 변동사항 공유",
+        ],
         "계절안전": [
             "기상특보(한파·폭염·강풍) 확인 및 옥외·밀폐작업 안전수칙 현장 공유",
             "작업 전 TBM 시 계절성 취약요인 및 작업자 건강상태 점검",
@@ -122,6 +159,48 @@ def build_actions(category: str) -> list:
     return mapping.get(category, mapping["법령·제도"])
 
 
+def fetch_kosha_fatal_direct() -> list:
+    """안전보건공단 대표누리집 상단 '사고사망속보' 직접 수집 시도"""
+    results = []
+    req = urllib.request.Request(
+        KOSHA_HOME_URL,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        },
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        page_html = resp.read().decode("utf-8", errors="ignore")
+
+    matches = re.findall(r"\[(\d{1,2}/\d{1,2}),\s*([^\]]+)\]\s*([^<\n]{6,100})", page_html)
+    today_year = datetime.datetime.now(KST).year
+    today_str = datetime.datetime.now(KST).strftime("%Y-%m-%d")
+
+    for md, region, body in matches[:8]:
+        title = strip_html(f"[{md}, {region.strip()}] {body.strip()}")
+        try:
+            m, d = [int(x) for x in md.split("/")]
+            pub_date = f"{today_year:04d}-{m:02d}-{d:02d}"
+        except Exception:
+            pub_date = today_str
+
+        item_id = "kosha-fatal-" + hashlib.md5(title.encode("utf-8")).hexdigest()[:10]
+        results.append(
+            {
+                "id": item_id,
+                "title": f"[사망사고속보] {title}",
+                "category": "사망사고속보",
+                "industry": classify_industry(title, ""),
+                "date": pub_date,
+                "source": "안전보건공단(KOSHA) 사고사망속보",
+                "urgent": True,
+                "summary": f"{title} — 안전보건공단 공식 사고사망속보입니다. 아래 '원문 보기'에서 상세 사고 개요와 예방대책을 확인하세요.",
+                "actions": build_actions("사망사고속보"),
+                "url": KOSHA_FATAL_BOARD_URL,
+            }
+        )
+    return results
+
+
 def fetch_rss(source: dict) -> list:
     req = urllib.request.Request(
         source["url"],
@@ -144,7 +223,6 @@ def fetch_rss(source: dict) -> list:
         if not raw_title:
             continue
 
-        # 구글 뉴스 제목 끝의 ' - 언론사명' 분리
         source_label = source["name"]
         title = raw_title
         if " - " in raw_title and "news.google.com" in source["url"]:
@@ -161,9 +239,9 @@ def fetch_rss(source: dict) -> list:
         if len(summary) > 220:
             summary = summary[:217].rstrip() + "..."
 
-        category = classify_category(title, summary)
+        category = source.get("force_category") or classify_category(title, summary)
         industry = classify_industry(title, summary)
-        urgent = any(k in title for k in URGENT_KEYWORDS)
+        urgent = bool(source.get("force_urgent")) or any(k in title for k in URGENT_KEYWORDS)
         item_id = "auto-" + hashlib.md5(f"{title}|{pub_date}".encode("utf-8")).hexdigest()[:10]
 
         results.append(
@@ -177,7 +255,7 @@ def fetch_rss(source: dict) -> list:
                 "urgent": urgent,
                 "summary": summary,
                 "actions": build_actions(category),
-                "url": link,
+                "url": link or (KOSHA_PRESS_URL if category == "보도자료" else KOSHA_FATAL_BOARD_URL),
             }
         )
 
@@ -199,6 +277,15 @@ def main():
     collected = []
     success_sources = 0
 
+    try:
+        fatal_items = fetch_kosha_fatal_direct()
+        print(f"[OK] KOSHA direct fatal board: {len(fatal_items)} items")
+        collected.extend(fatal_items)
+        if fatal_items:
+            success_sources += 1
+    except Exception as e:
+        print(f"[WARN] KOSHA direct fatal board failed: {e}")
+
     for src in SOURCES:
         try:
             items = fetch_rss(src)
@@ -209,7 +296,6 @@ def main():
         except Exception as e:
             print(f"[WARN] {src['name']} failed: {e}")
 
-    # 제목 기준 중복 제거
     seen = set()
     unique_items = []
     for it in sorted(collected, key=lambda x: x["date"], reverse=True):
@@ -219,7 +305,6 @@ def main():
         seen.add(norm)
         unique_items.append(it)
 
-    # 수집 결과가 너무 적으면 기존 항목으로 보완
     if len(unique_items) < 5:
         for old in load_existing_items():
             norm = re.sub(r"\W+", "", old.get("title", "")).lower()
@@ -227,11 +312,10 @@ def main():
                 seen.add(norm)
                 unique_items.append(old)
 
-    final_items = unique_items[:24]
+    final_items = unique_items[:36]
     now_kst = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
 
-    # 최신 긴급 항목이 있으면 상단 배너 문구 자동 반영
-    urgent_item = next((i for i in final_items if i.get("urgent")), None)
+    urgent_item = next((i for i in final_items if i.get("category") == "사망사고속보"), None) or next((i for i in final_items if i.get("urgent")), None)
     banner_text = (
         urgent_item["title"]
         if urgent_item
@@ -242,7 +326,7 @@ def main():
         "updatedAt": now_kst,
         "sourceCount": success_sources,
         "banner": {
-            "badge": "최신경보",
+            "badge": "사망사고속보" if (urgent_item and urgent_item.get("category") == "사망사고속보") else "최신경보",
             "text": banner_text,
             "subBadge": "자동수집",
             "subText": f"고용노동부·안전보건공단 최신정보 ({now_kst})",

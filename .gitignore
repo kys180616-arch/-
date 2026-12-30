@@ -1,0 +1,17 @@
+# Release signing keys & credentials
+*.keystore
+*.jks
+keystore.properties
+
+# Gradle & Android build outputs
+.gradle/
+build/
+app/build/
+dist/
+local.properties
+
+# IDE & OS files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
