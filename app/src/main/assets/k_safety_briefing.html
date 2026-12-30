@@ -36,13 +36,13 @@
   <div id="alertBanner" class="bg-gradient-to-r from-red-700 via-red-600 to-amber-600 text-white text-sm">
     <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="inline-flex items-center px-2 py-0.5 rounded bg-white/20 font-bold text-xs tracking-wide">긴급경보</span>
-        <span class="font-medium">동절기 건설현장 갈탄·열풍기 일산화탄소(CO) 질식 및 용접 불티 화재 경보 발령</span>
+        <span id="bannerBadge" class="inline-flex items-center px-2 py-0.5 rounded bg-white/20 font-bold text-xs tracking-wide">긴급경보</span>
+        <span id="bannerText" class="font-medium">동절기 건설현장 갈탄·열풍기 일산화탄소(CO) 질식 및 용접 불티 화재 경보 발령</span>
         <span class="hidden md:inline text-white/60">|</span>
-        <span class="inline-flex items-center px-2 py-0.5 rounded bg-amber-300 text-slate-900 font-bold text-xs">D-3</span>
-        <span class="font-semibold text-amber-100">2027.1.1 위험성평가 미실시 과태료 시행 임박</span>
+        <span id="bannerSubBadge" class="inline-flex items-center px-2 py-0.5 rounded bg-amber-300 text-slate-900 font-bold text-xs">자동수집</span>
+        <span id="bannerSubText" class="font-semibold text-amber-100">고용노동부·안전보건공단 최신정보 연동</span>
       </div>
-      <button onclick="document.getElementById('alertBanner').classList.add('hidden')" class="text-white/80 hover:text-white text-xs underline shrink-0">닫기</button>
+      <button onclick="closeAlertBanner()" class="text-white/80 hover:text-white text-xs underline shrink-0">닫기</button>
     </div>
   </div>
 
@@ -64,7 +64,8 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-lg font-extrabold tracking-tight text-slate-900">중부재해예방(주) 브리핑</h1>
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">2026.12 기준</span>
+            <span id="headerSyncBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">자동연동</span>
+            <button id="reopenBannerBtn" onclick="openAlertBanner()" class="hidden text-xs font-semibold px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">🔔 경보열기</button>
           </div>
           <p class="text-xs text-slate-500">대한민국 산업안전 최신정보 · 현장 TBM · MSDS 실무 포털</p>
         </div>
@@ -113,15 +114,16 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
-          <span>위험성평가 과태료 시행</span>
-          <span class="px-2 py-0.5 rounded bg-red-50 text-red-700 font-bold">D-3</span>
+      <div onclick="openDdayModal()" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover:border-red-300 cursor-pointer transition">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 gap-1">
+          <span id="kpiDdayTitle" class="truncate">위험성평가 과태료 시행</span>
+          <span id="kpiDdayBadge" class="px-2 py-0.5 rounded bg-red-50 text-red-700 font-bold shrink-0">계산 중</span>
         </div>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span class="text-2xl font-extrabold text-red-600">2027.01.01</span>
+        <div class="mt-2 flex items-baseline justify-between gap-2">
+          <span id="kpiDdayDate" class="text-2xl font-extrabold text-red-600">2027.01.01</span>
+          <span class="text-[11px] font-semibold text-slate-400">일정관리 ▸</span>
         </div>
-        <p class="mt-1 text-xs text-slate-500">최초·정기·수시평가 증빙 필수</p>
+        <p id="kpiDdayDesc" class="mt-1 text-xs text-slate-500 truncate">최초·정기·수시평가 증빙 필수</p>
       </div>
 
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
@@ -136,9 +138,32 @@
       </div>
     </section>
 
+    <!-- 주요 안전 일정 D-Day 보드 -->
+    <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-extrabold text-slate-900">📅 주요 안전 일정 D-Day</span>
+          <span id="ddayTotalBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">5건</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="openDdayModal()" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">+ 일정 추가</button>
+        </div>
+      </div>
+      <div id="ddayStrip" class="flex gap-3 overflow-x-auto pb-1"></div>
+    </section>
+
     <!-- [TAB 1] 최신정보 피드 -->
     <section id="tab-feed" class="tab-panel space-y-5">
       <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2 text-xs text-slate-600">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+            <span id="syncStatusText" class="font-medium">최신 안전정보 확인 중...</span>
+          </div>
+          <button id="refreshFeedBtn" onclick="fetchLiveFeed(true)" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition flex items-center gap-1">
+            <span>🔄</span><span>최신정보 새로고침</span>
+          </button>
+        </div>
         <div class="flex flex-col md:flex-row gap-3">
           <div class="relative flex-1">
             <input id="feedSearch" type="text" placeholder="키워드 검색 (예: 위험성평가, 일산화탄소, 지게차, 추락, 폭염, MSDS)..."
@@ -260,6 +285,7 @@
           <ul id="modalActions" class="space-y-1.5 text-sm text-slate-700 list-disc pl-5"></ul>
         </div>
         <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <a id="modalLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-xl border border-blue-200 bg-blue-50 text-sm font-semibold text-blue-700 hover:bg-blue-100">🔗 원문 보기</a>
           <button id="modalScrapBtn" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">스크랩</button>
           <button id="modalCopyBtn" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">📋 현장 공유용 요약 복사</button>
         </div>
@@ -288,11 +314,53 @@
     </div>
   </div>
 
+  <!-- 주요 안전 일정 D-Day 추가/관리 모달 -->
+  <div id="ddayModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="sticky top-0 bg-white border-b border-slate-100 px-5 py-4 flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">📅 주요 안전 일정 D-Day 관리</h3>
+        <button onclick="closeDdayModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-5">
+        <form id="ddayForm" onsubmit="addCustomDday(event)" class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
+          <div class="text-xs font-bold text-slate-700">새 안전 일정 추가 (기기 내 자동 저장)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="ddayInputTitle" type="text" required placeholder="일정명 (예: 정기 위험성평가 갱신)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            <input id="ddayInputDate" type="date" required class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <select id="ddayInputTag" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="회사일정">회사일정</option>
+              <option value="법령">법령</option>
+              <option value="점검">점검</option>
+              <option value="교육">교육</option>
+              <option value="보건">보건</option>
+              <option value="계절">계절</option>
+            </select>
+            <input id="ddayInputDesc" type="text" placeholder="메모 (예: 전 사업장 증빙 취합)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900" />
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition">+ 일정 등록</button>
+          </div>
+        </form>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-600">등록된 안전 일정 목록</span>
+            <button onclick="resetDefaultDdays()" class="text-xs text-slate-500 underline hover:text-slate-800">기본 일정 복원</button>
+          </div>
+          <div id="ddayModalList" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 토스트 알림 -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
 
   <script>
-    const FEED_DATA = [
+    const FEED_JSON_URL = "__FEED_JSON_URL__";
+    const DEFAULT_FEED_DATA = [
       {
         id: "ks-01",
         title: "2027년 1월 1일 위험성평가 미실시 과태료 시행 최종 점검 가이드",
@@ -541,6 +609,7 @@
       }
     ];
 
+    let FEED_DATA = [...DEFAULT_FEED_DATA];
     let currentTab = "feed";
     let currentCategory = "전체";
     let currentIndustry = "전체";
@@ -710,6 +779,13 @@
         openDetailModal(item.id);
       };
 
+      const linkBtn = document.getElementById("modalLinkBtn");
+      if (item.url && (item.url.startsWith("http://") || item.url.startsWith("https://"))) {
+        linkBtn.href = item.url;
+        linkBtn.classList.remove("hidden");
+      } else {
+        linkBtn.classList.add("hidden");
+      }
       document.getElementById("modalCopyBtn").onclick = () => copySummary(item.id);
 
       const modal = document.getElementById("detailModal");
@@ -875,10 +951,271 @@
       if (e.target.id === "apiModal") closeApiModal();
     });
 
+    function closeAlertBanner() {
+      document.getElementById("alertBanner").classList.add("hidden");
+      document.getElementById("reopenBannerBtn").classList.remove("hidden");
+    }
+    function openAlertBanner() {
+      document.getElementById("alertBanner").classList.remove("hidden");
+      document.getElementById("reopenBannerBtn").classList.add("hidden");
+    }
+
+    function applyFeedPayload(payload, statusLabel, isLive) {
+      if (payload && Array.isArray(payload.items) && payload.items.length > 0) {
+        FEED_DATA = payload.items;
+        document.getElementById("kpiTotalFeed").textContent = `${FEED_DATA.length}건`;
+      }
+      if (payload && payload.banner) {
+        if (payload.banner.badge) document.getElementById("bannerBadge").textContent = payload.banner.badge;
+        if (payload.banner.text) document.getElementById("bannerText").textContent = payload.banner.text;
+        if (payload.banner.subBadge) document.getElementById("bannerSubBadge").textContent = payload.banner.subBadge;
+        if (payload.banner.subText) document.getElementById("bannerSubText").textContent = payload.banner.subText;
+      }
+      const syncDot = document.getElementById("syncDot");
+      const syncText = document.getElementById("syncStatusText");
+      const headerBadge = document.getElementById("headerSyncBadge");
+      syncDot.className = `w-2 h-2 rounded-full inline-block ${isLive ? "bg-emerald-500" : "bg-amber-500"}`;
+      syncText.textContent = statusLabel;
+      if (payload && payload.updatedAt) {
+        headerBadge.textContent = payload.updatedAt.slice(0, 10);
+      }
+      renderFeed();
+      if (currentTab === "scrap") renderScraps();
+    }
+
+    async function fetchLiveFeed(isManual = false) {
+      const btn = document.getElementById("refreshFeedBtn");
+      if (btn) btn.disabled = true;
+
+      // 1) 우선 로컬 캐시 로드 (초기 실행 시)
+      const cachedRaw = localStorage.getItem("ks_cached_feed_payload");
+      if (!isManual && cachedRaw) {
+        try {
+          const cached = JSON.parse(cachedRaw);
+          applyFeedPayload(cached, `저장된 최신정보 (${cached.updatedAt || "캐시"}) · 동기화 중...`, false);
+        } catch (_) {}
+      }
+
+      // 2) FEED_JSON_URL이 아직 주입되지 않은 로컬 파일 테스트 환경 처리
+      if (!FEED_JSON_URL || FEED_JSON_URL.includes("__FEED_JSON_URL__")) {
+        applyFeedPayload({ items: DEFAULT_FEED_DATA }, "기본 내장 데이터 표시 중 (GitHub 빌드 시 자동 연동)", false);
+        if (isManual) showToast("GitHub Actions로 빌드된 APK에서 실시간 동기화가 작동합니다.");
+        if (btn) btn.disabled = false;
+        return;
+      }
+
+      try {
+        const res = await fetch(`${FEED_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || !Array.isArray(data.items) || data.items.length === 0) {
+          throw new Error("Empty feed");
+        }
+        localStorage.setItem("ks_cached_feed_payload", JSON.stringify(data));
+        applyFeedPayload(data, `실시간 동기화 완료 · 기준: ${data.updatedAt || "최신"}`, true);
+        if (isManual) showToast(`최신 안전정보 ${data.items.length}건을 업데이트했습니다.`);
+      } catch (err) {
+        if (cachedRaw) {
+          try {
+            const cached = JSON.parse(cachedRaw);
+            applyFeedPayload(cached, `오프라인 캐시 표시 중 · 기준: ${cached.updatedAt || "이전 저장본"}`, false);
+          } catch (_) {
+            applyFeedPayload({ items: DEFAULT_FEED_DATA }, "오프라인 상태 · 기본 안전정보 표시 중", false);
+          }
+        } else {
+          applyFeedPayload({ items: DEFAULT_FEED_DATA }, "오프라인 상태 · 기본 안전정보 표시 중", false);
+        }
+        if (isManual) showToast("네트워크에 연결할 수 없어 저장된 정보를 표시합니다.");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    const DEFAULT_DDAY_SCHEDULES = [
+      { id: "dd-risk-2027", title: "위험성평가 과태료 시행", date: "2027-01-01", tag: "법령", desc: "최초·정기·수시평가 증빙 필수" },
+      { id: "dd-edu-q1", title: "1분기 정기 안전보건교육 마감", date: "2027-03-31", tag: "교육", desc: "사무직 3h·현장직 6h 이수 및 일지 보관" },
+      { id: "dd-sapa-h1", title: "상반기 중대재해처벌법 이행점검", date: "2027-06-30", tag: "점검", desc: "반기 1회 안전보건관리체계 점검·보고" },
+      { id: "dd-summer-2027", title: "산업안전보건의 달 · 혹서기 점검", date: "2027-07-01", tag: "계절", desc: "온열질환 예방 및 사업장 집중 안전점검" },
+      { id: "dd-health-h2", title: "하반기 작업환경측정·특수검진", date: "2027-12-31", tag: "보건", desc: "유해인자 노출 공정 정기 측정 및 보고" }
+    ];
+
+    let ddaySchedules = (() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("ks_dday_schedules") || "null");
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (_) {}
+      return [...DEFAULT_DDAY_SCHEDULES];
+    })();
+
+    function getKstTodayMidnight() {
+      const now = new Date();
+      const kstNow = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (9 * 3600000));
+      return Date.UTC(kstNow.getUTCFullYear(), kstNow.getUTCMonth(), kstNow.getUTCDate());
+    }
+
+    function calcDiffDays(dateStr) {
+      const parts = (dateStr || "").split("-").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return 0;
+      const targetMidnight = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+      return Math.round((targetMidnight - getKstTodayMidnight()) / 86400000);
+    }
+
+    function formatDdayBadge(diffDays, isEnforcement) {
+      if (diffDays > 0) {
+        const cls = diffDays <= 7
+          ? "bg-red-50 text-red-700 border border-red-200"
+          : diffDays <= 30
+            ? "bg-amber-50 text-amber-800 border border-amber-200"
+            : "bg-blue-50 text-blue-700 border border-blue-200";
+        return { text: `D-${diffDays}`, cls };
+      }
+      if (diffDays === 0) {
+        return { text: "D-DAY", cls: "bg-red-600 text-white" };
+      }
+      if (isEnforcement) {
+        return { text: "시행 중", cls: "bg-emerald-50 text-emerald-700 border border-emerald-200" };
+      }
+      return { text: `D+${Math.abs(diffDays)}`, cls: "bg-slate-100 text-slate-500" };
+    }
+
+    function getSortedDdays() {
+      const enriched = ddaySchedules.map(item => ({
+        ...item,
+        diff: calcDiffDays(item.date)
+      }));
+      const upcoming = enriched.filter(i => i.diff >= 0).sort((a, b) => a.diff - b.diff);
+      const passed = enriched.filter(i => i.diff < 0).sort((a, b) => b.diff - a.diff);
+      return [...upcoming, ...passed];
+    }
+
+    function renderDdaySchedules() {
+      const sorted = getSortedDdays();
+      const totalBadge = document.getElementById("ddayTotalBadge");
+      if (totalBadge) totalBadge.textContent = `${sorted.length}건`;
+
+      // Update 3rd KPI card with the most imminent schedule
+      const primary = sorted[0];
+      if (primary) {
+        const b = formatDdayBadge(primary.diff, primary.id === "dd-risk-2027");
+        document.getElementById("kpiDdayTitle").textContent = primary.title;
+        const kpiBadge = document.getElementById("kpiDdayBadge");
+        kpiBadge.textContent = b.text;
+        kpiBadge.className = `px-2 py-0.5 rounded font-bold shrink-0 ${b.cls}`;
+        document.getElementById("kpiDdayDate").textContent = primary.date.replaceAll("-", ".");
+        document.getElementById("kpiDdayDesc").textContent = primary.desc || primary.tag;
+      }
+
+      // Render horizontal strip
+      const strip = document.getElementById("ddayStrip");
+      if (strip) {
+        strip.innerHTML = sorted.map(item => {
+          const b = formatDdayBadge(item.diff, item.id === "dd-risk-2027");
+          const isUrgent = item.diff >= 0 && item.diff <= 7;
+          return `
+            <div onclick="openDdayModal()" class="min-w-[220px] max-w-[240px] shrink-0 rounded-xl p-3 border ${isUrgent ? 'border-red-200 bg-red-50/40' : 'border-slate-200 bg-slate-50/60'} hover:border-slate-400 cursor-pointer transition flex flex-col justify-between gap-1.5">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${item.tag || '안전'}</span>
+                <span class="text-xs font-extrabold px-2 py-0.5 rounded ${b.cls}">${b.text}</span>
+              </div>
+              <div class="text-sm font-bold text-slate-900 truncate" title="${item.title}">${item.title}</div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500">
+                <span>${item.date.replaceAll("-", ".")}</span>
+                <span class="truncate max-w-[130px]">${item.desc || ""}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render modal list if open
+      const modalList = document.getElementById("ddayModalList");
+      if (modalList) {
+        modalList.innerHTML = sorted.map(item => {
+          const b = formatDdayBadge(item.diff, item.id === "dd-risk-2027");
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-white">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${item.tag || '안전'}</span>
+                  <span class="text-xs font-extrabold px-2 py-0.5 rounded ${b.cls}">${b.text}</span>
+                  <span class="text-xs text-slate-400">${item.date.replaceAll("-", ".")}</span>
+                </div>
+                <div class="text-sm font-bold text-slate-900 mt-1 truncate">${item.title}</div>
+                ${item.desc ? `<div class="text-xs text-slate-500 truncate">${item.desc}</div>` : ""}
+              </div>
+              <button onclick="deleteDday('${item.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:bg-red-50 hover:text-red-600 shrink-0">삭제</button>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function openDdayModal() {
+      renderDdaySchedules();
+      const m = document.getElementById("ddayModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeDdayModal() {
+      const m = document.getElementById("ddayModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function addCustomDday(e) {
+      e.preventDefault();
+      const title = document.getElementById("ddayInputTitle").value.trim();
+      const date = document.getElementById("ddayInputDate").value;
+      const tag = document.getElementById("ddayInputTag").value;
+      const desc = document.getElementById("ddayInputDesc").value.trim();
+      if (!title || !date) return;
+
+      ddaySchedules.push({
+        id: "dd-custom-" + Date.now(),
+        title,
+        date,
+        tag,
+        desc
+      });
+      localStorage.setItem("ks_dday_schedules", JSON.stringify(ddaySchedules));
+      document.getElementById("ddayForm").reset();
+      renderDdaySchedules();
+      showToast(`'${title}' 일정이 추가되었습니다.`);
+    }
+
+    function deleteDday(id) {
+      if (ddaySchedules.length <= 1) {
+        showToast("최소 1개 이상의 일정이 필요합니다.");
+        return;
+      }
+      ddaySchedules = ddaySchedules.filter(i => i.id !== id);
+      localStorage.setItem("ks_dday_schedules", JSON.stringify(ddaySchedules));
+      renderDdaySchedules();
+      showToast("일정을 삭제했습니다.");
+    }
+
+    function resetDefaultDdays() {
+      ddaySchedules = [...DEFAULT_DDAY_SCHEDULES];
+      localStorage.setItem("ks_dday_schedules", JSON.stringify(ddaySchedules));
+      renderDdaySchedules();
+      showToast("기본 법정 안전 일정으로 복원했습니다.");
+    }
+
+    document.getElementById("ddayModal").addEventListener("click", e => {
+      if (e.target.id === "ddayModal") closeDdayModal();
+    });
+
+    renderDdaySchedules();
+    setInterval(renderDdaySchedules, 60000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) renderDdaySchedules();
+    });
     updateScrapCounters();
     renderFeed();
     renderTbm();
     renderMsds();
+    fetchLiveFeed(false);
   </script>
 </body>
 </html>
