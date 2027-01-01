@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-01 08:25 KST",
+  "updatedAt": "2027-01-02 08:24 KST",
   "sourceCount": 4,
   "banner": {
     "badge": "최신경보",
     "text": "내년부터 50인 이상 사업장 위험성평가 미실시시 과태료 최대 1000만원",
     "subBadge": "자동수집",
-    "subText": "고용노동부·안전보건공단 최신정보 (2027-01-01 08:25 KST)"
+    "subText": "고용노동부·안전보건공단 최신정보 (2027-01-02 08:24 KST)"
   },
   "items": [
     {
@@ -23,6 +23,22 @@
         "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
       ],
       "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE03UW1fYy1Fd2hUa2pIaGZqR1VWQXB2Y3ZOdC1UYkUydldsVHVNMEJmclI1UmxRQ0NTbnYtNDlCWlNLTjd6Sm5BaVJmd2EyV3dQQWVlSjhhYllVZlF1YnNYRGlNTkMzejQwXzBGcHo0dFlaeFlVSmkyZkFRUG4?oc=5"
+    },
+    {
+      "id": "auto-7a58937504",
+      "title": "이주갑 안전보건공단 서울광역본부 신임 본부장 취임",
+      "category": "법령·제도",
+      "industry": "물류/공통",
+      "date": "2027-01-01",
+      "source": "안전보건공단(KOSHA) · 에너지데일리",
+      "urgent": false,
+      "summary": "이주갑 안전보건공단 서울광역본부 신임 본부장 취임 에너지데일리",
+      "actions": [
+        "개정 법령·지침 핵심 내용 확인 및 사업장 안전보건관리규정 반영 여부 검토",
+        "위험성평가·안전보건교육·점검 기록 등 법정 증빙 서류 최신화",
+        "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE56X3FoRTgxYUFpTUxwZ2dqXzdQaVpaTTc0LU5RV2s5SjlDM2FzeDZWajZtOWdNNV9RazN1WUxzVS0zQ21wLUxlVFg0ZlgySXdxSGtTUWRvczBLWWcwM2M5MjhxemVNbFlPR0N3OVhEaklzUQ?oc=5"
     },
     {
       "id": "auto-a9cc85f395",
@@ -73,22 +89,6 @@
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE50dzhYTTJoNkxlekkzNFZueG0yY2lqUW9LOGpoaGdTVEhvU3dleVBuczNrVTZpcWZzVlZfYnpjQmplQi1pSVNJUW9uNHdSSXRYMEhNZ0JhLXVWelN3eWlR?oc=5"
     },
     {
-      "id": "auto-31f9db2124",
-      "title": "최초·수시평가 시점 앞당기고 노동자 참여 의무 확대… ‘위험성평가’ 실효성 제고",
-      "category": "법령·제도",
-      "industry": "물류/공통",
-      "date": "2026-12-31",
-      "source": "고용노동부 뉴스 · 일요서울i",
-      "urgent": false,
-      "summary": "최초·수시평가 시점 앞당기고 노동자 참여 의무 확대… ‘위험성평가’ 실효성 제고 일요서울i",
-      "actions": [
-        "개정 법령·지침 핵심 내용 확인 및 사업장 안전보건관리규정 반영 여부 검토",
-        "위험성평가·안전보건교육·점검 기록 등 법정 증빙 서류 최신화",
-        "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Ua0Y5S21BRjVJMk1ocnk3WF9DRzJjRHlSb0xLWGZrVFN4eV9ZWXRMajcyc2lpN2JkZ3ZGZXByaWtxeHFqZ3dCZTBwRzVuY3IzNl9nRDRNVEZOcGNCcGl0TjVmbThnYUxPeGhmS3Z1aw?oc=5"
-    },
-    {
       "id": "auto-628a35e12b",
       "title": "노동부·대건협 사고백서 발간 잇따라",
       "category": "기계·설비",
@@ -103,6 +103,38 @@
         "작업반경 내 출입통제 및 보행자·장비 동선 분리 준수"
       ],
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1fZ3dYWHhQTGxFTDFvM0plOUxiaFE5QU9TWnY0ZS1oZzljYmxpVVFMWXZYdExwNFFRNzN0ZWhvcEpUdktENDJjNWJkcW9mU0k1THdCQ0tyd3Zpc0RtWHlab0lxNFAteUVk?oc=5"
+    },
+    {
+      "id": "auto-db5e595f44",
+      "title": "[노동뉴스] 외국인 근로자 안전교육에 모국어 활용, 사업장 단위 안전리더 모집",
+      "category": "법령·제도",
+      "industry": "물류/공통",
+      "date": "2026-12-31",
+      "source": "고용노동부 뉴스 · 아웃소싱타임스",
+      "urgent": false,
+      "summary": "[노동뉴스] 외국인 근로자 안전교육에 모국어 활용, 사업장 단위 안전리더 모집 아웃소싱타임스",
+      "actions": [
+        "개정 법령·지침 핵심 내용 확인 및 사업장 안전보건관리규정 반영 여부 검토",
+        "위험성평가·안전보건교육·점검 기록 등 법정 증빙 서류 최신화",
+        "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5oTjFIOTBIV29qYXFpb1JORV9FTG1Cc2hDcUtiUXpWRTNGZVZMYXZYWjFfcGRkeXFzSXFncHJ5bWw5RWNLQ2FTZEw0VHZnWGk5T0EtYlRtSlBxM3pWLW4tTzBpT3J1aDRBMmJ5T19jZmI2UQ?oc=5"
+    },
+    {
+      "id": "auto-31f9db2124",
+      "title": "최초·수시평가 시점 앞당기고 노동자 참여 의무 확대… ‘위험성평가’ 실효성 제고",
+      "category": "법령·제도",
+      "industry": "물류/공통",
+      "date": "2026-12-31",
+      "source": "고용노동부 뉴스 · 일요서울i",
+      "urgent": false,
+      "summary": "최초·수시평가 시점 앞당기고 노동자 참여 의무 확대… ‘위험성평가’ 실효성 제고 일요서울i",
+      "actions": [
+        "개정 법령·지침 핵심 내용 확인 및 사업장 안전보건관리규정 반영 여부 검토",
+        "위험성평가·안전보건교육·점검 기록 등 법정 증빙 서류 최신화",
+        "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Ua0Y5S21BRjVJMk1ocnk3WF9DRzJjRHlSb0xLWGZrVFN4eV9ZWXRMajcyc2lpN2JkZ3ZGZXByaWtxeHFqZ3dCZTBwRzVuY3IzNl9nRDRNVEZOcGNCcGl0TjVmbThnYUxPeGhmS3Z1aw?oc=5"
     },
     {
       "id": "auto-19fa63f083",
@@ -153,22 +185,6 @@
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE15ckQ5RDJ0STZxVmJDNnl0Z0NsWHZ3NEc3ZHhjVk9Bbk15aVdpMXhXVHVib2JPdEFYRFNId1VNclFOM0NmT2JyY3cweG9VRjZTSDE5Wm13cDkzRVo4N3F3dE51aG1pSEZ3cnFQMg?oc=5"
     },
     {
-      "id": "auto-fb05129688",
-      "title": "[인사] 안전보건공단 제주지역본부장에 이상근",
-      "category": "법령·제도",
-      "industry": "물류/공통",
-      "date": "2026-12-31",
-      "source": "안전보건공단(KOSHA) · 뉴스제주",
-      "urgent": false,
-      "summary": "[인사] 안전보건공단 제주지역본부장에 이상근 뉴스제주",
-      "actions": [
-        "개정 법령·지침 핵심 내용 확인 및 사업장 안전보건관리규정 반영 여부 검토",
-        "위험성평가·안전보건교육·점검 기록 등 법정 증빙 서류 최신화",
-        "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5BUmJ0dU5kYXNlY3BLNVdBVlcwMVJkelVmcllSY21zWDJ4ZlRoeXZTdzNfc21XX0dsczk5N0VYbHMwZUhZS0VkZlJCOHBrMVpIdUl1UDM3M0VVVmxzOGRDQnQ2QnVmcndIMXVJ?oc=5"
-    },
-    {
       "id": "auto-302dbd99b2",
       "title": "안전보건공단 제주본부 이상근 신임 본부장 취임",
       "category": "법령·제도",
@@ -183,6 +199,22 @@
         "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
       ],
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1UUmo5UzNKZ1A3NUlZZ0xyZ2lNbXBYVHY1RExCM01wQ3MzemxtbEtxZmRMNGtycU9FTDRJbG90NzF1R2NYX2oyMXRLeFRNQTlfUllRalNNM1BGcWp5bnhPbE9mejJIQWFwdDBhSGZtMA?oc=5"
+    },
+    {
+      "id": "auto-fb05129688",
+      "title": "[인사] 안전보건공단 제주지역본부장에 이상근",
+      "category": "법령·제도",
+      "industry": "물류/공통",
+      "date": "2026-12-31",
+      "source": "안전보건공단(KOSHA) · 뉴스제주",
+      "urgent": false,
+      "summary": "[인사] 안전보건공단 제주지역본부장에 이상근 뉴스제주",
+      "actions": [
+        "개정 법령·지침 핵심 내용 확인 및 사업장 안전보건관리규정 반영 여부 검토",
+        "위험성평가·안전보건교육·점검 기록 등 법정 증빙 서류 최신화",
+        "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5BUmJ0dU5kYXNlY3BLNVdBVlcwMVJkelVmcllSY21zWDJ4ZlRoeXZTdzNfc21XX0dsczk5N0VYbHMwZUhZS0VkZlJCOHBrMVpIdUl1UDM3M0VVVmxzOGRDQnQ2QnVmcndIMXVJ?oc=5"
     },
     {
       "id": "auto-fcfc9af161",
@@ -249,20 +281,20 @@
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9iVktjNlhCeFJTQXVoRDFjeDhuVEhhcHFrSk1DR3pLaXE1UTFJQTlqcVRtY24yR2RkanZhdDR5aXVrRXB1b1k4bGJsS0gyREM4U0ZKUXFn?oc=5"
     },
     {
-      "id": "auto-c977b285c3",
-      "title": "안전보건공단, 외국인 안전리더 모집…참여 사업장 고용허가제 가점",
+      "id": "auto-15c020ea5b",
+      "title": "고용노동부, 2027년 외국인 안전리더 모집",
       "category": "법령·제도",
       "industry": "물류/공통",
       "date": "2026-12-30",
-      "source": "고용노동부 뉴스 · 데일리안",
+      "source": "고용노동부 뉴스 · www.seou1.com",
       "urgent": false,
-      "summary": "안전보건공단, 외국인 안전리더 모집…참여 사업장 고용허가제 가점 데일리안",
+      "summary": "고용노동부, 2027년 외국인 안전리더 모집 www.seou1.com",
       "actions": [
         "개정 법령·지침 핵심 내용 확인 및 사업장 안전보건관리규정 반영 여부 검토",
         "위험성평가·안전보건교육·점검 기록 등 법정 증빙 서류 최신화",
         "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
       ],
-      "url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxOUjVzbHNKLU5ZUE1CcWRUQVhsUXNvRGFoYnByaE9fdnozWHZLOFdES2MxVDFzckliZHF5NlBObS00WHJvclhVTzBabVNmMjNkeUlHMFVkX2hQWWplVHVrWVhMdTN4SzNVTUVEQml2bWdnUjdNUkRZYjI2T2d3NlNEd2lHbUhiam92YWNHR05JOWlISFg4bkNrLXdHN0VfNnkxbzU5MVlYSFFEWkwyWUREZEZkSnE2UzhoWFl1VVJpbmNPZFZZTmhreXlHNF9nXzJYeU9UeTJoOWlkUHQyRHBEMWx1WHJORzhnakxPQjR6aFFsLW8tcEdPNllsdk12djRRQmc1SXN1dVJlTjIzOUVMS25tdldfdjl4OUItQ0FITWZmV0FNMTJwQ2dsekl1akZWRC1QUE5Udw?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8wZERJbEd4TWd5OXpwZGNKd0szTWFHdDdEMGstbHBoSmp6a21YUEtTR3o4LUtVeFVJUU9xdnRmQTc0SzBIajNUZ2FNc2F0elVZUHBDWkFfYTJxbWs3S2tuNURxOWE4Zw?oc=5"
     },
     {
       "id": "auto-6e10a7c9bd",
@@ -409,20 +441,20 @@
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1JTnNBendCSFVIRDVXdWotbkJVMDJ0RkVSYWNGQnI4Nkg5cHJES1BxUVR0aGhHeVpKdGpSRW1aTXZFNmNFYVJTcmE4TDlRSEJWOF9OWFJWajVKckxxU1Nyd3RfU3VWbk5SZm5NQm04TE4?oc=5"
     },
     {
-      "id": "auto-86379a7694",
-      "title": "노동부, 새해 첫 불시감독 50인 미만 제조업 예고",
+      "id": "auto-d54ffee9a1",
+      "title": "고용노동부, 이제는 사업장 안전 위해...\" 위험성평가, 반드시 실시해야\"",
       "category": "법령·제도",
-      "industry": "제조업",
+      "industry": "물류/공통",
       "date": "2026-12-28",
-      "source": "고용노동부 뉴스 · 안전신문",
+      "source": "고용노동부 뉴스 · 자유방송",
       "urgent": false,
-      "summary": "노동부, 새해 첫 불시감독 50인 미만 제조업 예고 안전신문",
+      "summary": "고용노동부, 이제는 사업장 안전 위해...\" 위험성평가, 반드시 실시해야\" 자유방송",
       "actions": [
         "개정 법령·지침 핵심 내용 확인 및 사업장 안전보건관리규정 반영 여부 검토",
         "위험성평가·안전보건교육·점검 기록 등 법정 증빙 서류 최신화",
         "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
       ],
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBUTlR6N21DNlZiQl9TcVNpMzYzcTE5RDMzQnlTbzIybWxKdFdOTWVVcm1vM1lCVzhGSlVCQWxVT2VOMjRqeEJINmNSYnNrTFJMTlV0SUp1X1Y3RjJuTU03M054b3hxWHFNLWdHRDBmbzU?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1jd0x6TEowVkwtUk9iMDB1OEEtUmR6UUw0OEZHVEc2OVNtZ3BoT1QzYi1Zb01INGNFRTRldkFEd2xMSlEtaXhyUTFhSmdPRm82NGNnZmNYRkppUy1rR3lKTjE2WlV2Zw?oc=5"
     },
     {
       "id": "auto-7d9883ed57",
@@ -489,22 +521,6 @@
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5CNkxib0xPY1NWOWlTRTJ6LVFEdW91cmNPRHJ1cG1SVzFDQlZHdXI1OHhlMmFqUklGbEVkMmpYUkVVc3FWT1VzWVFPeXdhOVFwbkJ2MjlRVFZXa3pzcWJYd1AtVGtlRldMeC1rdtIBcEFVX3lxTE5YbHlxdGFtZGVZaTNiaUl5ZDVfZXA5UDRSdGxsdmFaQ1lvM1lwanhWenA0VDJteU1Oc0xPaDNjWHNQdzA0NTdqRURBMnFxVWVVU1lnSXlZVENFOUF4Z1g4eFNYT3RaQkFiZzRsUHZUcTU?oc=5"
     },
     {
-      "id": "auto-143cae9171",
-      "title": "50인 이상 사업장 위험성평가, 내년 첫 석 달 집중 점검",
-      "category": "법령·제도",
-      "industry": "물류/공통",
-      "date": "2026-12-27",
-      "source": "고용노동부 뉴스 · 간호사신문",
-      "urgent": false,
-      "summary": "50인 이상 사업장 위험성평가, 내년 첫 석 달 집중 점검 간호사신문",
-      "actions": [
-        "개정 법령·지침 핵심 내용 확인 및 사업장 안전보건관리규정 반영 여부 검토",
-        "위험성평가·안전보건교육·점검 기록 등 법정 증빙 서류 최신화",
-        "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1KM0YxdHl4NWdRelBOelJOeXprOUo4MUJLWTRzRGI1X3Y5WWc4OUFSVko0S2lwVGljNlg1ekVERXNmMkxRNmJTYm9heURvNDhzaE9ORVFlUFQtQXowNXY3UDFnRGNCd0E2YmNQeXl3?oc=5"
-    },
-    {
       "id": "auto-0997f2cc32",
       "title": "새해부터 위험성평가 안 한 50인 이상 사업장 과태료…최대 1000만원",
       "category": "법령·제도",
@@ -535,22 +551,6 @@
         "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
       ],
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOTFVZRFFlSkxFQkctNHpBd1ZuRExVdlpIZjJXckdJLUxES0djSlhGRV9hUERpNFBMWGJwaHl1QVd3U19TU3c1bTNzWmIzUmU1RVNSMEhTNnpkSkZZUmIzZFNDb0VsSkxVUWJIcVo2VDNkaGZQbUpmV2RoZnJ6THBQN0RDLXE0NDRBZm9KdldmbTQtZHM0Sk0ya1drdw?oc=5"
-    },
-    {
-      "id": "auto-b8de850826",
-      "title": "쌍용차, 안전보건공단과 함께 '산업재해 예방 캠페인' 실시",
-      "category": "법령·제도",
-      "industry": "물류/공통",
-      "date": "2026-12-26",
-      "source": "안전보건공단(KOSHA) · 다나와 자동차",
-      "urgent": false,
-      "summary": "쌍용차, 안전보건공단과 함께 '산업재해 예방 캠페인' 실시 다나와 자동차",
-      "actions": [
-        "개정 법령·지침 핵심 내용 확인 및 사업장 안전보건관리규정 반영 여부 검토",
-        "위험성평가·안전보건교육·점검 기록 등 법정 증빙 서류 최신화",
-        "관리감독자 및 현장 근로자 대상 주요 변경사항 교육 실시"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1xSXd5WjhMWWQ4VVQ1a25NZld5Y0RrdVdhekpBdWR2ZDZzcHNSUF9PWXNoQ0lQd3BBWEVLM3BsLWpibTdrTnc5XzN4NXJnYkx6YlNDM1N1d1NvaFBsT1E?oc=5"
     },
     {
       "id": "auto-59eaeed973",
